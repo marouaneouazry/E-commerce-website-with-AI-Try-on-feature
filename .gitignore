@@ -1,0 +1,42 @@
+# Django
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+*.env
+*.log
+local_settings.py
+db.sqlite3
+media/
+staticfiles/
+
+# React / Node
+node_modules/
+build/
+dist/
+*.cache
+.cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Virtual Environment
+venv/
+ENV/
+
+# Other
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,360 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Le Magasin du Futur{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 50% 50%, 
+                    rgba(0, 255, 255, 0.1) 0%,
+                    rgba(255, 0, 255, 0.1) 25%,
+                    transparent 50%);
+            pointer-events: none;
+            animation: rotate 6s linear infinite;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(2px 2px at 20% 20%, rgba(0, 255, 255, 0.8) 50%, transparent 100%),
+                radial-gradient(2px 2px at 40% 60%, rgba(255, 0, 255, 0.8) 50%, transparent 100%),
+                radial-gradient(2px 2px at 60% 30%, rgba(0, 255, 255, 0.8) 50%, transparent 100%),
+                radial-gradient(2px 2px at 80% 70%, rgba(255, 0, 255, 0.8) 50%, transparent 100%);
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: float 4s ease-in-out infinite;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle, rgba(255, 0, 255, 0.15) 2px, transparent 2px),
+                radial-gradient(circle, rgba(0, 255, 255, 0.1) 1.5px, transparent 2px);
+            background-size: 150px 150px;
+            animation: particles-float 12s infinite linear;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg) scale(1.5); }
+            50% { transform: rotate(180deg) scale(2); }
+            100% { transform: rotate(360deg) scale(1.5); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-30px) translateX(15px); }
+            50% { transform: translateY(0) translateX(30px); }
+            75% { transform: translateY(30px) translateX(15px); }
+        }
+
+        @keyframes particles-float {
+            0% { background-position: 0 0, 75px 75px; }
+            100% { background-position: 150px 150px, 0 0; }
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        header, main, footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        a, button, input, select, .btn {
+            position: relative;
+            z-index: 3;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            z-index: 5;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 255, 255, 0.2);
+            z-index: 6;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(0, 255, 255, 0.1);
+            color: cyan;
+        }
+
+        .dropdown-content a.logout {
+            color: #ff4444;
+        }
+
+        .dropdown-content a.logout:hover {
+            background: rgba(255, 68, 68, 0.1);
+            color: #ff4444;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 5px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 3;
+        }
+
+        .search-bar::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            animation: searchGlow 2s linear infinite;
+            pointer-events: none;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9em;
+            width: 300px;
+            outline: none;
+            z-index: 3;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .search-bar button {
+            background: transparent;
+            border: none;
+            color: cyan;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 3;
+        }
+
+        .search-bar button:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        @keyframes searchGlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @media (max-width: 768px) {
+            .search-bar input { width: 200px; }
+        }
+
+        @media (max-width: 480px) {
+            .search-bar input { width: 150px; }
+        }
+
+        .site-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4em;
+            font-weight: 600;
+            text-decoration: none;
+            color: #9c27b0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            padding: 6px 12px;
+            position: relative;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(156, 39, 176, 0.3);
+            border-radius: 5px;
+            box-shadow: 
+                0 0 10px rgba(156, 39, 176, 0.2),
+                inset 0 0 6px rgba(156, 39, 176, 0.15);
+        }
+
+        .site-title::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 255, 0.2), transparent);
+            transition: transform 0.6s ease;
+            z-index: 1;
+        }
+
+        .site-title:hover::before {
+            transform: translateX(200%);
+        }
+
+        .site-title:hover {
+            color: #ff00ff;
+            text-shadow: 0 0 12px #ff00ff, 0 0 24px rgba(255, 0, 255, 0.4);
+            border-color: rgba(255, 0, 255, 0.4);
+            box-shadow: 
+                0 0 18px rgba(255, 0, 255, 0.4),
+                inset 0 0 10px rgba(255, 0, 255, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+        }
+
+        nav h1 {
+            margin: 0;
+            line-height: 1;
+        }
+
+        .logout-btn {
+            transition: all 0.3s ease;
+            color: #ff4444 !important;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 68, 68, 0.1) !important;
+            color: #ff4444 !important;
+        }
+
+        .dropdown-content form {
+            margin: 0;
+            padding: 0;
+        }
+
+        .dropdown-content form a {
+            color: #ff4444;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .dropdown-content form a:hover {
+            background: rgba(255, 68, 68, 0.1);
+            color: #ff4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-overlay"></div>
+    <div class="glow-particles"></div>
+
+    <header>
+        <nav>
+            <h1><a href="{% url 'home' %}" class="site-title">Le Magasin du Futur</a></h1>
+            <form action="#" method="GET" class="search-bar">
+                <input type="text" placeholder="Rechercher des produits..." name="search">
+                <button type="submit">🔍</button>
+            </form>
+            <ul>
+                {% if user.is_authenticated %}
+                    <li class="dropdown">
+                        <a class="dropdown-toggle">Compte</a>
+                        <div class="dropdown-content">
+                            <a href="{% url 'profile' %}">Profil</a>
+                            <form method="POST" action="{% url 'logout' %}" style="margin: 0; padding: 0;">
+                                {% csrf_token %}
+                                <a href="#" onclick="this.closest('form').submit(); return false;" style="
+                                    color: #ff4444;
+                                    padding: 12px 16px;
+                                    text-decoration: none;
+                                    display: block;
+                                    transition: 0.3s;
+                                ">Déconnexion</a>
+                            </form>
+                        </div>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'Login' %}">Connexion</a></li>
+                {% endif %}
+                <li><a href="{% url 'products' %}">Produits</a></li>
+                <li><a href="{% url 'help'%}">Help</a></li>
+                <li><a href="{% url 'cart' %}">Panier</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    {% block content %}
+    <!-- Content of specific pages will go here -->
+    {% endblock %}
+
+    <footer>
+        <p>© 2025 Le Magasin du Futur | Tous droits réservés.</p>
+    </footer>
+</body>
+</html>

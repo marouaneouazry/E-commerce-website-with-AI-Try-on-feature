@@ -1,0 +1,452 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profil - Le Magasin du Futur{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap');
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 60px 40px;
+        min-height: calc(100vh - 80px);
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 20%, rgba(0, 255, 255, 0.15) 0%, transparent 70%),
+            radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.15) 0%, transparent 70%),
+            radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+        animation: pulse 8s ease-in-out infinite;
+    }
+
+    .container::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 50% 50%, 
+                rgba(0, 255, 255, 0.1) 0%,
+                rgba(255, 0, 255, 0.1) 25%,
+                transparent 50%);
+        pointer-events: none;
+        animation: rotate 10s linear infinite;
+    }
+
+    @keyframes pulse {
+        0% {
+            opacity: 0.5;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.8;
+            transform: scale(1.2);
+        }
+        100% {
+            opacity: 0.5;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes rotate {
+        0% {
+            transform: rotate(0deg) scale(1.5);
+        }
+        50% {
+            transform: rotate(180deg) scale(1.8);
+        }
+        100% {
+            transform: rotate(360deg) scale(1.5);
+        }
+    }
+
+    /* Add floating particles */
+    .container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(2px 2px at 20% 20%, rgba(0, 255, 255, 0.8) 50%, transparent 100%),
+            radial-gradient(2px 2px at 40% 60%, rgba(255, 0, 255, 0.8) 50%, transparent 100%),
+            radial-gradient(2px 2px at 60% 30%, rgba(0, 255, 255, 0.8) 50%, transparent 100%),
+            radial-gradient(2px 2px at 80% 70%, rgba(255, 0, 255, 0.8) 50%, transparent 100%);
+        background-repeat: repeat;
+        background-size: 200px 200px;
+        animation: float 8s ease-in-out infinite;
+        opacity: 0.3;
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0) translateX(0);
+        }
+        25% {
+            transform: translateY(-20px) translateX(10px);
+        }
+        50% {
+            transform: translateY(0) translateX(20px);
+        }
+        75% {
+            transform: translateY(20px) translateX(10px);
+        }
+    }
+
+    /* Add a subtle grid overlay */
+    .grid-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+        pointer-events: none;
+        opacity: 0.3;
+    }
+
+    .page-title {
+        text-align: center;
+        font-size: 2.5em;
+        color: #fff;
+        margin-bottom: 60px;
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+    }
+
+    .page-title span {
+        color: #00ffff;
+        position: relative;
+        text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+
+    .page-title span::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #00ffff, transparent);
+        box-shadow: 0 0 20px #00ffff;
+    }
+
+    .profile-wrapper {
+        display: flex;
+        gap: 60px;
+        margin-bottom: 60px;
+        position: relative;
+        width: 100%;
+        justify-content: center;
+        padding: 0 20px;
+    }
+
+    .profile-section {
+        flex: 1;
+        max-width: 600px;
+        min-width: 400px;
+        background: rgba(16, 16, 32, 0.6);
+        border: 2px solid rgba(0, 255, 255, 0.2);
+        border-radius: 15px;
+        padding: 40px;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.1),
+                    inset 0 0 20px rgba(0, 255, 255, 0.05);
+    }
+
+    .profile-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.05), transparent);
+        pointer-events: none;
+    }
+
+    .profile-section:hover {
+        border-color: rgba(0, 255, 255, 0.4);
+        box-shadow: 0 0 40px rgba(0, 255, 255, 0.2),
+                    inset 0 0 30px rgba(0, 255, 255, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .section-title {
+        color: #00ffff;
+        font-size: 1.5em;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .form-row {
+        display: grid;
+        gap: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        color: #94a3b8;
+        margin-bottom: 10px;
+        font-size: 0.9em;
+        font-family: 'Orbitron', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: color 0.3s ease;
+    }
+
+    .form-group:focus-within label {
+        color: #00ffff;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(0, 255, 255, 0.2);
+        border-radius: 8px;
+        color: #fff;
+        font-family: 'Orbitron', sans-serif;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #00ffff;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        background: rgba(0, 255, 255, 0.05);
+    }
+
+    .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-container {
+        text-align: center;
+        margin-top: 40px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 0 20px;
+    }
+
+    .btn {
+        background: linear-gradient(45deg, #00ffff, #00b8d4);
+        color: #000;
+        padding: 18px 60px;
+        border: none;
+        border-radius: 30px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.1em;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        min-width: 300px;
+    }
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: 0.5s;
+    }
+
+    .btn:hover::before {
+        left: 100%;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+    }
+
+    .messages {
+        max-width: 1000px;
+        margin: 0 auto 40px;
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .messages .success {
+        background: rgba(0, 255, 0, 0.1);
+        color: #00ff00;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        border: 1px solid rgba(0, 255, 0, 0.2);
+        text-align: center;
+        backdrop-filter: blur(5px);
+    }
+
+    .messages .error {
+        background: rgba(255, 0, 0, 0.1);
+        color: #ff4444;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        border: 1px solid rgba(255, 0, 0, 0.2);
+        text-align: center;
+        backdrop-filter: blur(5px);
+    }
+
+    .error {
+        color: #ff4444;
+        font-size: 0.85em;
+        margin-top: 5px;
+        padding: 5px 10px;
+        background: rgba(255, 68, 68, 0.1);
+        border-radius: 5px;
+        border: 1px solid rgba(255, 68, 68, 0.2);
+    }
+
+    @media (max-width: 1200px) {
+        .container {
+            padding: 40px 20px;
+        }
+
+        .profile-wrapper {
+            gap: 40px;
+            padding: 0 10px;
+        }
+
+        .profile-section {
+            min-width: 350px;
+            padding: 30px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            padding: 40px 15px;
+        }
+
+        .page-title {
+            font-size: 2em;
+            margin-bottom: 40px;
+        }
+
+        .profile-wrapper {
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .profile-section {
+            width: 100%;
+            max-width: 100%;
+            min-width: unset;
+            padding: 25px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1em;
+            min-width: 250px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="grid-overlay"></div>
+    <h1 class="page-title">Mon <span>Profil</span></h1>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="profile-wrapper">
+            <!-- Personal Info Section -->
+            <div class="profile-section">
+                <h2 class="section-title">Informations Personnelles</h2>
+                <div class="form-row">
+                    {% for field in user_form %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="error">{{ field.errors }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Address or Extended Profile Info -->
+            <div class="profile-section">
+                <h2 class="section-title">Adresse</h2>
+                <div class="form-row">
+                    {% for field in profile_form %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="error">{{ field.errors }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="btn-container">
+            <button type="submit" class="btn">Mettre à jour le profil</button>
+        </div>
+    </form>
+</div>
+{% endblock %} 

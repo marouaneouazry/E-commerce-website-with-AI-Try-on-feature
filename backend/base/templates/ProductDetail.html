@@ -1,0 +1,348 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Détails du produit - Le Magasin du Futur{% endblock %}
+
+{% block content %}
+    <style>
+        .product-details {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        gap: 40px;
+        padding: 40px 20px;
+        }
+
+        .product-image {
+            width: 400px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 0 15px cyan;
+        transition: all 0.3s ease;
+        background: rgba(0, 0, 0, 0.5);
+        cursor: zoom-in;
+    }
+
+    .product-image:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+        z-index: 10;
+        }
+
+        .product-image img {
+            width: 100%;
+            border-radius: 10px;
+            object-fit: contain;
+            height: 400px;
+        transition: transform 0.5s ease;
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    .product-image:hover img {
+        transform: scale(1.8);
+    }
+
+    /* Modal/Lightbox Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .modal.active {
+        display: flex;
+        opacity: 1;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-content {
+        max-width: 80%;
+        max-height: 80vh;
+        position: relative;
+        transform: scale(1);
+        transition: transform 0.3s ease;
+    }
+
+    .modal.active .modal-content {
+        transform: scale(1);
+    }
+
+    .modal-content img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+    }
+
+    .close-modal {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        color: white;
+        font-size: 2em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 255, 255, 0.2);
+        border-radius: 50%;
+        border: 1px solid rgba(0, 255, 255, 0.3);
+    }
+
+    .close-modal:hover {
+        background: rgba(0, 255, 255, 0.3);
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .product-info {
+            flex: 1;
+            max-width: 500px;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px cyan;
+        backdrop-filter: blur(10px);
+        }
+
+        .product-info h1 {
+            margin-bottom: 20px;
+            font-size: 2em;
+        color: cyan;
+        text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .product-info p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        color: white;
+        }
+
+        .price {
+            font-size: 1.5em;
+            color: cyan;
+            margin-bottom: 20px;
+        text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .stock-status {
+            margin-bottom: 20px;
+        color: white;
+    }
+
+    .size-select {
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(0, 255, 255, 0.3);
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        margin: 10px 0;
+        width: 100%;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .quantity-selector {
+        margin: 20px 0;
+    }
+
+    .quantity-selector label {
+        color: white;
+        margin-right: 10px;
+    }
+
+    .quantity-selector input {
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(0, 255, 255, 0.3);
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        width: 80px;
+        font-family: 'Orbitron', sans-serif;
+        }
+
+        .btn {
+        display: inline-block;
+        background: linear-gradient(45deg, #00ffff, #00b8d4);
+        color: black;
+        padding: 12px 25px;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+        font-family: 'Orbitron', sans-serif;
+            border: none;
+            cursor: pointer;
+        margin: 10px;
+        }
+
+        .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .btn-add-to-cart {
+        background: linear-gradient(45deg, #ff5733, #e13c1f);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 30px;
+        transition: all 0.3s ease;
+        margin: 20px 10px;
+        border: none;
+        cursor: pointer;
+        font-family: 'Orbitron', sans-serif;
+        }
+
+        .btn-add-to-cart:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(255, 87, 51, 0.4);
+        }
+
+        .btn-try-on {
+        background: linear-gradient(45deg, #28a745, #218838);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 30px;
+        transition: all 0.3s ease;
+        margin: 20px 10px;
+        border: none;
+        cursor: pointer;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .btn-try-on:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(40, 167, 69, 0.4);
+    }
+
+    .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+            margin-top: 20px;
+        }
+
+    @media (max-width: 768px) {
+        .product-details {
+            padding: 20px;
+        }
+
+        .product-image {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .product-info {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .button-group {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .btn, .btn-add-to-cart, .btn-try-on {
+            width: 100%;
+            margin: 10px 0;
+            text-align: center;
+        }
+        }
+    </style>
+
+    <div class="container">
+        <div class="product-details">
+        <div class="product-image" onclick="openModal()">
+            <img src="{{ produits.image.url }}" alt="{{ produits.name }}">
+            </div>
+            <div class="product-info">
+                <h1>{{ produits.name }}</h1>
+                <p>{{ produits.description }}</p>
+            <div class="price">{{ produits.price }} €</div>
+                <div class="stock-status">
+                {% if produits.stock and produits.stock.quantity > 0 %}
+                    <p style="color: #28a745;">En stock ({{ produits.stock.quantity }} disponibles)</p>
+                        {% else %}
+                    <p style="color: #dc3545;">Rupture de stock</p>
+                    {% endif %}
+                </div>
+
+            <!-- Add to Cart Form -->
+            <form method="POST" action="{% url 'products_detail' produits.product_id %}">
+                {% csrf_token %}
+                <!-- Size Selector -->
+                <div>
+                    <label for="size" style="color: white;">Choisissez votre taille:</label>
+                    <select class="size-select" name="size" id="size">
+                        <option value="S">Small</option>
+                        <option value="M">Medium</option>
+                        <option value="L">Large</option>
+                        <option value="XL">X-Large</option>
+                    </select>
+                </div>
+
+                <div class="quantity-selector">
+                    <label for="quantity">Quantité:</label>
+                    <input type="number" id="quantity" name="quantity" value="1" min="1" max="10">
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-add-to-cart">Ajouter au panier</button>
+                    <button type="button" class="btn-try-on">Essayer</button>
+                <a href="{% url 'products' %}" class="btn">Retour</a>           
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal/Lightbox -->
+<div class="modal" id="imageModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img src="{{ produits.image.url }}" alt="{{ produits.name }}">
+    </div>
+</div>
+
+<script>
+    function openModal() {
+        const modal = document.getElementById('imageModal');
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('imageModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = ''; // Restore scrolling
+    }
+
+    // Close modal when clicking outside the image
+    document.getElementById('imageModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeModal();
+        }
+    });
+</script>
+{% endblock %}

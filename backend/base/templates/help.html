@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Help - Le Magasin du Futur{% endblock %}
+
+{% block content %}
+<div class="help-container">
+    <h1>Help Center</h1>
+    <p>Welcome to the Help Center. If you have any questions or issues, please refer to the following sections:</p>
+    <ul>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+    </ul>
+    <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <p>Here are some common questions and answers:</p>
+        <ul>
+            <li><strong>How do I place an order?</strong> - You can place an order by browsing our products and adding them to your cart.</li>
+            <li><strong>How can I track my order?</strong> - You can track your order by logging into your account and visiting the order history section.</li>
+        </ul>
+    </section>
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>If you need further assistance, please contact us at <a href="mailto:support@lemagasindufutur.com">support@lemagasindufutur.com</a>.</p>
+    </section>
+</div>
+{% endblock %}

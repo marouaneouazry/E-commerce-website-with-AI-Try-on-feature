@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Le Magasin du Futur{% endblock %}
+
+{% block content %}
+<style>
+    .home {
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .home h2 {
+        font-size: 2.5em;
+        color: cyan;
+        text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        margin-bottom: 20px;
+    }
+
+    .home p {
+        font-size: 1.2em;
+        margin-bottom: 30px;
+    }
+
+    .cta {
+        display: inline-block;
+        background: linear-gradient(45deg, #00ffff, #00b8d4);
+        color: black;
+        padding: 15px 30px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border-radius: 30px;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .cta:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    }
+
+    .features {
+        display: flex;
+        justify-content: space-around;
+        padding: 50px;
+        background: rgba(0, 0, 0, 0.9);
+        box-shadow: 0px 0px 15px cyan;
+    }
+
+    .feature {
+        width: 30%;
+        padding: 20px;
+        background: rgba(0, 255, 255, 0.1);
+        border-radius: 15px;
+        box-shadow: 0px 0px 10px cyan;
+        transition: all 0.3s ease;
+    }
+
+    .feature:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    }
+
+    .feature h3 {
+        color: cyan;
+        margin-bottom: 15px;
+    }
+
+    .products {
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .products h2 {
+        color: cyan;
+        margin-bottom: 30px;
+        font-size: 2em;
+    }
+
+    .product-grid {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .product {
+        background: rgba(0, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px cyan;
+        width: 250px;
+        transition: all 0.3s ease;
+    }
+
+    .product:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+    }
+
+    .product h3 {
+        color: cyan;
+        margin-bottom: 20px;
+        font-size: 1.5em;
+    }
+
+    .product-link {
+        display: inline-block;
+        background: linear-gradient(45deg, #00ffff, #00b8d4);
+        color: black;
+        padding: 12px 25px;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .product-link:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    }
+</style>
+
+<section class="home">
+    <h2>Bienvenue dans le futur du shopping</h2>
+    <p>Visualisez vos achats avant de commander.</p>
+    <a href="{% url 'products' %}" class="cta">Explorer les Produits</a>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <h3>🔍 Essayez Avant d'Acheter</h3>
+        <p>Visualisez les vêtements sur vous-même avant d'acheter.</p>
+    </div>
+    <div class="feature">
+        <h3>🔐 Paiement Sécurisé</h3>
+        <p>Protégez vos transactions avec une sécurité avancée.</p>
+    </div>
+    <div class="feature">
+        <h3>🚚 Livraison en Temps Réel</h3>
+        <p>Suivez votre commande du magasin jusqu'à chez vous.</p>
+    </div>
+</section>
+
+<section class="products">
+    <h2>Nos Produits</h2>
+    <div class="product-grid">
+        <div class="product">
+            <h3>👔 Homme</h3>
+            <a href="{% url 'products' %}" class="product-link">Explorer</a>
+        </div>
+        <div class="product">
+            <h3>👗 Femme</h3>
+            <a href="{% url 'products' %}" class="product-link">Explorer</a>
+        </div>
+    </div>
+</section>
+{% endblock %} 
